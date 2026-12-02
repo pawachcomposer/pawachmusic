@@ -9,46 +9,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bitter:wght@600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/*
+  Matches the Wix site: white page, black text.
+  Impact = your name. Bitter = Composer, menu and headings. Noto Sans TC = body text.
+  To edit: change the text inside the <section> blocks further down.
+*/
 :root{--ink:#000;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
-header{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 32px;padding:14px 24px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 32px;padding:14px 24px}
 .brand{display:flex;align-items:baseline;gap:6px;text-decoration:none}
-.brand h1{margin:0;font:400 26px/1.1 Anton,Impact,sans-serif}
+.brand h1{margin:0;font:400 26px/1.1 Impact,Anton,"Arial Narrow Bold",sans-serif}
 .brand span{font:600 14px/1 Bitter,Georgia,serif}
 nav{display:flex;flex-wrap:wrap;gap:6px 22px}
-nav a{font:700 16px/1 Bitter,Georgia,serif;text-decoration:underline;text-underline-offset:3px;padding:10px 2px}
+nav a{font:700 16px/1 Bitter,Georgia,serif;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Pages */
 .page{display:none}
 .page.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}}
+
 .hero{margin:0;width:100%;height:calc(100vh - 62px);min-height:420px;max-height:900px;background:#eee}
 .hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
-.wrap{max-width:760px;padding:48px 24px 72px}
+
+.wrap{max-width:760px;padding:16px 24px 72px}
 h2,h3{font-family:Bitter,Georgia,serif;font-weight:700;margin:0}
 h2{font-size:26px;line-height:1.2;margin-bottom:12px}
 h3{font-size:19px;margin:4px 0 8px}
 .group+.group{margin-top:40px}
 .wrap p{margin:0 0 12px}
 b{font-weight:700}
+
 .bio-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:14px}
 .bio-title h2{margin:0}
 .bio-title small{font:600 14px/1 Bitter,Georgia,serif}
 .bio{font-size:18px}
 #about .wrap{max-width:none}
 .bio p{margin:0 0 16px}
+
 .contact p{overflow-wrap:anywhere}
+
+@media(max-width:900px){
+  header{display:block}
+  nav{margin-top:2px;gap:0 18px}
+}
 @media(max-width:760px){
   header{position:static;padding:14px 16px}
-  nav{gap:4px 16px}
   .hero{height:auto;aspect-ratio:3/4;min-height:0}
-  .wrap{padding:32px 16px 56px}
+  .wrap{padding:12px 16px 56px}
 }
 </style>
 </head>
 <body>
+
 <header>
   <a class="brand" href="#home">
     <h1>Pawach Thanakittivorakul</h1>
@@ -62,13 +80,18 @@ b{font-weight:700}
     <a href="#contact">Contact</a>
   </nav>
 </header>
+
 <main>
+
+  <!-- ============ HOME ============ -->
   <section class="page" id="home">
     <figure class="hero">
+      <!-- poster.jpg must be uploaded next to this file -->
       <img src="poster.jpg" alt="Pawach Thanakittivorakul poster">
     </figure>
   </section>
 
+  <!-- ============ ABOUT ============ -->
   <section class="page" id="about">
     <div class="wrap">
       <div class="bio-title"><h2>Pawach Thanakittivorakul</h2><small>Biography</small></div>
@@ -80,6 +103,8 @@ b{font-weight:700}
     </div>
   </section>
 
+  <!-- ============ WORKS ============
+       To add a piece, copy one <p>...</p> line into the right group. -->
   <section class="page" id="works">
     <div class="wrap">
       <div class="group">
@@ -101,6 +126,8 @@ b{font-weight:700}
     </div>
   </section>
 
+  <!-- ============ EVENTS ============
+       To add an event, copy one <p>...</p> line. Add a new year with <h3>2027</h3>. -->
   <section class="page" id="events">
     <div class="wrap">
       <h2>Performances</h2>
@@ -110,6 +137,7 @@ b{font-weight:700}
     </div>
   </section>
 
+  <!-- ============ CONTACT ============ -->
   <section class="page contact" id="contact">
     <div class="wrap">
       <div class="group">
@@ -122,7 +150,9 @@ b{font-weight:700}
       </div>
     </div>
   </section>
+
 </main>
+
 <script>
 {
   const titles = {home:'Home',about:'About',works:'Works',events:'Events',contact:'Contact'};
